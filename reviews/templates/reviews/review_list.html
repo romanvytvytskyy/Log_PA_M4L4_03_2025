@@ -1,0 +1,27 @@
+{% extends 'reviews/base.html' %}
+
+{% block title %}Відгуки наших відвідувачів{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9">
+        <h1 class="mb-4 text-center">Відгуки наших відвідувачів ☕</h1>
+        
+        {% for review in reviews %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{{ review.title }}</h5>
+                    <h6 class="card-subtitle mb-2 text-muted">
+                        <strong>Автор:</strong> {{ review.author.username }} | <strong>Дата:</strong> {{ review.pub_date|date:"d F Y, H:i" }}
+                    </h6>
+                    <p class="card-text mt-3">{{ review.content|linebreaks }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <div class="alert alert-info text-center" role="alert">
+                На жаль, ще немає жодного відгуку. <a href="{% url 'add_review' %}" class="alert-link">Будьте першим!</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
